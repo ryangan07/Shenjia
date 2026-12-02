@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.ryangan.shenjia'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.ryangan.shenjia'
+        minSdk 24
+        targetSdk 34
+        // 每次 GitHub 自动打包，版本号 +1，这样可以直接覆盖安装
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+
+    signingConfigs {
+        // 固定的签名，保证以后的新版本能直接覆盖安装（资料不会丢）
+        shenjia {
+            storeFile file('shenjia.keystore')
+            storePassword 'shenjia-app'
+            keyAlias 'shenjia'
+            keyPassword 'shenjia-app'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shenjia
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
