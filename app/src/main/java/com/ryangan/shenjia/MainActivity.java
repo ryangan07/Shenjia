@@ -6,6 +6,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -42,6 +43,16 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient()); // 让 confirm() 弹窗正常显示
 
+        // 网页保存排班时，同步一份给桌面小部件
+        final Activity self = this;
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void saveData(String json) {
+                self.getSharedPreferences(EarnState.PREFS, 0).edit().putString("db", json).apply();
+                WidgetUpdater.updateAll(self.getApplicationContext());
+            }
+        }, "ShenjiaAndroid");
+
         setContentView(web);
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl("file:///android_asset/www/index.html");
@@ -57,5 +68,5 @@ public class MainActivity extends Activity {
     protected void onResume() { super.onResume(); web.onResume(); }
 
     @Override
-    protected void onPause() { web.onPause(); super.onPause(); }
+    protected void onPause() { web.onPause(); WidgetUpdater.updateAll(getApplicationContext()); super.onPause(); }
 }

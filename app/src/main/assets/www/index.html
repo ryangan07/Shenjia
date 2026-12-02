@@ -327,7 +327,12 @@ function load(){
   try{const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.shifts) return d;}catch(e){}
   return {shifts:{},settings:{breakPaid:false,lastRate:''}};
 }
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}}
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}
+  syncWidget();
+}
+/* Android App 里把排班同步给桌面小部件 */
+function syncWidget(){ try{ if(window.ShenjiaAndroid) ShenjiaAndroid.saveData(JSON.stringify(db)); }catch(e){} }
 
 /* ---------- 工具 ---------- */
 const $=s=>document.querySelector(s);
@@ -502,10 +507,11 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+t.dataset.v));
   document.body.classList.toggle('white',t.dataset.v==='money');
-  if(t.dataset.v==='plan') renderStrip(); else if(t.dataset.v==='money'){ intro=0; flip.key=''; } else lastStatic='';
+  if(t.dataset.v==='plan') renderStrip(); else if(t.dataset.v==='money'){ flip.key=''; } else lastStatic='';
 });
 
 selectDay(selected);
+syncWidget();
 
 /* ---------- 时间与计算 ---------- */
 // 测试用：网址加 ?t=2026-12-02T15:30 可以模拟时间
@@ -578,6 +584,7 @@ function buildFlip(nInt){
     return {c,place:places[i],cur:0,busy:false,top:sp[0],bot:sp[1],ft:sp[2],bb:sp[3],
       fl:c.querySelectorAll('.flap'),shade:c.querySelector('.shade')};
   });
+  flip.fresh=true;
 }
 window.addEventListener('resize',()=>{flip.key='';});
 
@@ -620,6 +627,10 @@ function flipTo(C,d,fast){
 }
 function drawFlip(v,fast){
   flip.v=v; let lead=true;
+  if(flip.fresh){ // 刚打开：直接显示现在的金额
+    flip.fresh=false;
+    flip.cards.forEach(C=>{ const d=Math.floor(v/C.place+1e-9)%10; C.cur=d; C.top.textContent=d; C.bot.textContent=d; });
+  }
   flip.cards.forEach((C,i)=>{
     const d=Math.floor(v/C.place+1e-9)%10;
     // 整数部分的前导零收起来
@@ -636,15 +647,12 @@ function drawFlip(v,fast){
 }
 
 /* ---------- 第一页 ---------- */
-let intro=0;
 const ease=x=>1-Math.pow(1-x,3);
-const INTRO=2200;
 function renderMoney(ts){
   const S=getState();
-  const p=intro?ease(Math.min(1,(ts-intro)/INTRO)):1;
   const nInt=Math.max(1,String(Math.floor(S.total||S.value||0)).length);
   buildFlip(nInt);
-  drawFlip(S.value*p,p<1);
+  drawFlip(S.value,false);
   const K=$('#mK'), T={off:'今天没班',before:'今天可以赚',work:'今天已赚',rest:'休息中',after:'今天赚了'};
   K.className='money-k'+(S.mode==='work'?' live':S.mode==='rest'?' rest':'');
   $('#mKTxt').textContent=T[S.mode];
@@ -696,13 +704,13 @@ function renderToday(){
 $('#tGoPlan').onclick=()=>document.querySelector('.tab[data-v=plan]').click();
 
 function loop(ts){
-  if($('#view-money').classList.contains('on')){ if(!intro){intro=ts;} renderMoney(ts); }
+  if($('#view-money').classList.contains('on')){ renderMoney(ts); }
   else if($('#view-today').classList.contains('on')) renderToday();
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 // 每次回到 App 都重播一次滚上来的动画
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ intro=0; flip.key=''; } });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ flip.key=''; } });
 // 注册离线缓存（只在 https 或 localhost 下生效）
 if('serviceWorker' in navigator && location.protocol!=='file:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

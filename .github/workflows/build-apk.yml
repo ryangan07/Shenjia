@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   build:
@@ -26,7 +27,7 @@ jobs:
       - name: Build release APK
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
-          gradle assembleRelease --no-daemon --stacktrace
+          gradle assembleRelease --no-daemon 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
 
       - name: Rename APK
         run: cp app/build/outputs/apk/release/app-release.apk Shenjia.apk
@@ -44,3 +45,11 @@ jobs:
           body: 下载下面的 Shenjia.apk 安装。新版本可以直接覆盖安装，排班资料会保留。
           files: Shenjia.apk
           make_latest: true
+
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo '```'; grep -E "error:|ERROR|FAILURE|What went wrong|\.java:|\.xml:" -A3 build.log | head -80; echo; tail -40 build.log; echo '```'; } > report.md || true
+          gh issue create --title "Build #${{ github.run_number }} failed" --body-file report.md || true

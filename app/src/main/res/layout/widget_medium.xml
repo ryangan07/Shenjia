@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_bg"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <ImageView android:id="@+id/dot" android:layout_width="7dp" android:layout_height="7dp" android:src="@drawable/dot_green"/>
+        <TextView android:id="@+id/status" style="@style/WSub" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:layout_marginStart="6dp" android:textSize="12sp" android:textStyle="bold" android:text="上班中 · 今天已赚"/>
+        <TextView android:id="@+id/pct" style="@style/WSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#1C1C1E" android:textSize="12sp" android:textStyle="bold" android:text=""/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="bottom">
+            <TextView style="@style/WSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginEnd="5dp" android:layout_marginBottom="5dp" android:textSize="13sp" android:textStyle="bold" android:text="RM"/>
+            <TextView android:id="@+id/i0" style="@style/WDigitM" android:text="0" android:visibility="gone"/>
+            <TextView android:id="@+id/i1" style="@style/WDigitM" android:text="0" android:visibility="gone"/>
+            <TextView android:id="@+id/i2" style="@style/WDigitM" android:text="5"/>
+            <TextView android:id="@+id/i3" style="@style/WDigitM" android:text="2"/>
+            <TextView android:id="@+id/dot_sep" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp" android:text="." android:textColor="#1C1C1E" android:textStyle="bold"
+                android:textSize="28sp" android:includeFontPadding="false"/>
+            <TextView android:id="@+id/f0" style="@style/WDigitM" android:text="5"/>
+            <TextView android:id="@+id/f1" style="@style/WDigitM" android:layout_marginEnd="0dp" android:text="4"/>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:orientation="vertical"
+            android:gravity="end">
+            <TextView android:id="@+id/target" style="@style/WSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=""/>
+            <TextView android:id="@+id/persec" style="@style/WSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:text=""/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/bar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="5dp"
+        android:max="1000"
+        android:progress="390"
+        android:progressDrawable="@drawable/widget_progress"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+        <TextView android:id="@+id/tstart" style="@style/WSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=""/>
+        <TextView android:id="@+id/row" style="@style/WSub" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:gravity="center" android:text="打开 App 排班"/>
+        <TextView android:id="@+id/tend" style="@style/WSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=""/>
+    </LinearLayout>
+</LinearLayout>
