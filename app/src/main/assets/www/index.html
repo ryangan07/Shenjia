@@ -116,6 +116,18 @@
   .seg.lang button{padding:5px 0;font-size:13px;font-weight:600}
   .bigbtn{width:100%;border:none;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-weight:600;padding:14px;margin-top:16px;cursor:pointer}
 
+  /* iPhone：添加到主屏幕提示 */
+  .a2hs{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 70px);max-width:520px;margin:0 auto;z-index:15;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:18px;padding:12px 14px;
+    box-shadow:0 10px 40px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.06);display:none;align-items:center;gap:12px;
+    animation:a2hsIn .45s cubic-bezier(.32,.72,0,1)}
+  .a2hs.on{display:flex}
+  .a2hs img{width:44px;height:44px;border-radius:11px;flex:0 0 auto;box-shadow:0 0 0 .5px rgba(0,0,0,.08)}
+  .a2hs .tx{flex:1;font-size:13px;line-height:1.4;color:var(--sub)}
+  .a2hs .tx b{display:block;font-size:15px;color:var(--label);margin-bottom:1px}
+  .a2hs .tx svg{width:15px;height:15px;vertical-align:-2px;color:var(--blue)}
+  .a2hs .x{width:28px;height:28px;border-radius:50%;border:none;background:var(--fill);color:var(--sub);font-size:16px;line-height:28px;padding:0;cursor:pointer;flex:0 0 auto}
+  @keyframes a2hsIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
   .toast{position:fixed;left:50%;top:calc(var(--safe-t) + 12px);transform:translate(-50%,-20px);background:rgba(255,255,255,.96);
     box-shadow:0 8px 30px rgba(0,0,0,.12);backdrop-filter:blur(20px);padding:10px 18px;border-radius:999px;font-size:15px;font-weight:500;
     opacity:0;transition:.3s;pointer-events:none;z-index:20;display:flex;gap:6px;align-items:center}
@@ -319,6 +331,11 @@
   </div>
 </div>
 
+<div class="a2hs" id="a2hs">
+  <img src="icons/apple-touch-icon.png" alt="">
+  <div class="tx"><b data-i18n="a2hs_t">安装到主屏幕</b><span id="a2hsTxt"></span></div>
+  <button class="x" id="a2hsX" aria-label="close">×</button>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -338,7 +355,8 @@ const I18N={
     m_off:'今天没班',m_before:'今天可以赚',m_work:'今天已赚',m_rest:'休息中',m_after:'今天赚了',
     s_before:x=>`${x} 后开工`,s_work:x=>`还有 ${x} 下班`,s_rest:x=>`还剩 ${x}`,s_after:'今天辛苦了',s_next:x=>`下一班 ${x}`,s_none:'还没有排班',
     st_before:'还没上班',st_after:'已下班',st_rest:'休息中',st_work:'上班中',day_off:'今天休息',recharge:'充个电，下一班再冲',
-    target:'目标',done_ok:'已完成 ✓',title:'身价'},
+    target:'目标',done_ok:'已完成 ✓',title:'身价',
+    a2hs_t:'安装到主屏幕',a2hs:sh=>`点 Safari 的分享按钮 ${sh}，再选「添加到主屏幕」`},
   en:{nav_money:'Worth',nav_detail:'Details',nav_plan:'Shifts',h_detail:'Details',h_plan:'Shifts',go_plan:'Add shift',
     per_sec:'Per second',per_ms:'Per ms',worked:'Worked',to_end:'Until off',to_start:'Until start',week:'This week',month:'This month',all:'All time',
     start:'Start',end:'End',rate:'Hourly rate',breaks:'Breaks',none:'None',est:'Expected',paid_time:'Paid time',
@@ -352,12 +370,14 @@ const I18N={
     m_off:'No shift today',m_before:'You can earn today',m_work:'Earned today',m_rest:'On break',m_after:'Earned today',
     s_before:x=>`Starts in ${x}`,s_work:x=>`${x} until off`,s_rest:x=>`${x} left`,s_after:'Great work today',s_next:x=>`Next: ${x}`,s_none:'No shifts yet',
     st_before:'Not started',st_after:'Off work',st_rest:'On break',st_work:'Working',day_off:'Day off',recharge:'Recharge — next shift soon',
-    target:'Target',done_ok:'Done ✓',title:'Worth'}
+    target:'Target',done_ok:'Done ✓',title:'Worth',
+    a2hs_t:'Install on Home Screen',a2hs:sh=>`Tap Safari’s Share button ${sh}, then “Add to Home Screen”`}
 };
 const WEEKS={zh:['日','一','二','三','四','五','六'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTHS_L=['January','February','March','April','May','June','July','August','September','October','November','December'];
 let LANG='zh', WEEK=WEEKS.zh;
+const SHARE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
 function tr(k,...a){ const v=(I18N[LANG]||I18N.zh)[k]; return typeof v==='function'?v(...a):(v??k); }
 /* 日期：12月3日 周四 / Thu, Dec 3 */
 function fmtMD(d,short){ return LANG==='zh' ? `${d.getMonth()+1}月${d.getDate()}日`+(short?'':` 周${WEEK[d.getDay()]}`) : (short?'':`${WEEK[d.getDay()]}, `)+`${MONTHS[d.getMonth()]} ${d.getDate()}`; }
@@ -366,6 +386,8 @@ function applyLang(){
   WEEK=WEEKS[LANG];
   document.documentElement.lang=LANG==='zh'?'zh':'en';
   document.title=tr('title');
+  const mt=document.querySelector('meta[name=apple-mobile-web-app-title]'); if(mt) mt.content=tr('title');
+  const at=document.getElementById('a2hsTxt'); if(at) at.innerHTML=tr('a2hs',SHARE_ICON);
   document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));
   document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
   const cw=document.querySelectorAll('#cWeek button'); cw.forEach(b=>b.textContent=WEEK[+b.dataset.w]);
@@ -565,6 +587,15 @@ document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>{
   selectDay(selected); lastStatic='';
 });
 applyLang();
+/* iPhone / iPad 用 Safari 打开、还没装到主屏幕 → 提示一次 */
+(function(){
+  const ua=navigator.userAgent;
+  const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  let dismissed=false; try{dismissed=localStorage.getItem('a2hs_dismissed')==='1';}catch(e){}
+  if(ios&&!standalone&&!dismissed) setTimeout(()=>$('#a2hs').classList.add('on'),1200);
+  $('#a2hsX').onclick=()=>{ $('#a2hs').classList.remove('on'); try{localStorage.setItem('a2hs_dismissed','1');}catch(e){} };
+})();
 selectDay(selected);
 syncWidget();
 

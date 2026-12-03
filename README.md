@@ -2,7 +2,9 @@
 
 A tiny app that shows, in real time, how much you have earned during your shift. Supports English and Chinese (auto-detected, switchable in Details).
 
-**Download APK:** <https://github.com/ryangan07/shenjia/releases/latest/download/Shenjia.apk>
+**Android (APK):** <https://github.com/ryangan07/shenjia/releases/latest/download/Shenjia.apk>
+
+**iPhone / web:** <https://ryangan07.github.io/shenjia/> — open in Safari → Share → Add to Home Screen
 
 ---
 

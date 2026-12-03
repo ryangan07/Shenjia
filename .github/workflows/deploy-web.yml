@@ -1,0 +1,24 @@
+name: Deploy web (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/src/main/assets/www/**', '.github/workflows/deploy-web.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish www/ to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./app/src/main/assets/www
+          publish_branch: gh-pages
+          force_orphan: true
+          enable_jekyll: false
