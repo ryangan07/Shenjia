@@ -112,6 +112,8 @@
   .seg button{flex:1;border:none;background:none;font:inherit;font-size:13px;font-weight:500;padding:6px 0;border-radius:7px;cursor:pointer;color:var(--label)}
   .seg button.on{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
 
+  .seg.lang{width:96px;align-self:center}
+  .seg.lang button{padding:5px 0;font-size:13px;font-weight:600}
   .bigbtn{width:100%;border:none;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-weight:600;padding:14px;margin-top:16px;cursor:pointer}
 
   .toast{position:fixed;left:50%;top:calc(var(--safe-t) + 12px);transform:translate(-50%,-20px);background:rgba(255,255,255,.96);
@@ -205,7 +207,7 @@
   <!-- 身价：只放钱 -->
   <section class="view on" id="view-money">
     <div class="money-wrap">
-      <div class="money-k" id="mK"><i></i><span id="mKTxt">今天已赚</span></div>
+      <div class="money-k" id="mK"><i></i><span id="mKTxt"></span></div>
       <div class="flipline" id="flip"></div>
       <div class="money-sub" id="mSub"></div>
     </div>
@@ -213,29 +215,30 @@
 
   <!-- 详情 -->
   <section class="view" id="view-today">
-    <div class="nav"><div><h1>详情</h1><div class="sub" id="tDate"></div></div></div>
+    <div class="nav"><div><h1 data-i18n="h_detail">详情</h1><div class="sub" id="tDate"></div></div>
+      <div class="seg lang" id="langSeg"><button data-lang="zh">中</button><button data-lang="en">EN</button></div></div>
     <div class="status" id="tStatus"><i></i><span id="tStatusTxt">—</span><span class="num" id="tStatusSub"></span></div>
     <div class="tbody">
       <div class="hero">
-        <div class="k" id="tHeroK">今天已赚</div>
+        <div class="k" id="tHeroK"></div>
         <div class="amt" id="tAmt"><span>RM</span>0.00</div>
         <div id="tWorkBox">
           <div class="meta"><span id="tTarget"></span><span class="pct num" id="tPct"></span></div>
           <div class="bar" id="tBar"><div class="fill" id="tFill"></div></div>
           <div class="tl-lbl num"><span id="tStart"></span><span id="tEnd"></span></div>
         </div>
-        <div class="empty-note" id="tEmpty" style="display:none"><span id="tEmptyTxt"></span><button class="ghostbtn" id="tGoPlan">去排班</button></div>
+        <div class="empty-note" id="tEmpty" style="display:none"><span id="tEmptyTxt"></span><button class="ghostbtn" id="tGoPlan" data-i18n="go_plan">去排班</button></div>
       </div>
       <div class="grid" id="tGrid">
-        <div class="tile"><div class="k">每秒</div><div class="v" id="tPerSec">—</div></div>
-        <div class="tile"><div class="k">每毫秒</div><div class="v" id="tPerMs">—</div></div>
-        <div class="tile"><div class="k">已工作</div><div class="v" id="tWorked">—</div></div>
-        <div class="tile"><div class="k" id="tLeftK">距离下班</div><div class="v" id="tLeft">—</div></div>
+        <div class="tile"><div class="k" data-i18n="per_sec">每秒</div><div class="v" id="tPerSec">—</div></div>
+        <div class="tile"><div class="k" data-i18n="per_ms">每毫秒</div><div class="v" id="tPerMs">—</div></div>
+        <div class="tile"><div class="k" data-i18n="worked">已工作</div><div class="v" id="tWorked">—</div></div>
+        <div class="tile"><div class="k" id="tLeftK"></div><div class="v" id="tLeft">—</div></div>
       </div>
       <div class="totals">
-        <div><div class="k">本周</div><div class="v" id="tWeek">—</div></div>
-        <div><div class="k">本月</div><div class="v" id="tMonth">—</div></div>
-        <div><div class="k">累计</div><div class="v" id="tAll">—</div></div>
+        <div><div class="k" data-i18n="week">本周</div><div class="v" id="tWeek">—</div></div>
+        <div><div class="k" data-i18n="month">本月</div><div class="v" id="tMonth">—</div></div>
+        <div><div class="k" data-i18n="all">累计</div><div class="v" id="tAll">—</div></div>
       </div>
     </div>
   </section>
@@ -243,7 +246,7 @@
   <!-- 排班 -->
   <section class="view" id="view-plan">
     <div class="nav">
-      <div><h1>排班</h1><div class="sub" id="monthLbl"></div></div>
+      <div><h1 data-i18n="h_plan">排班</h1><div class="sub" id="monthLbl"></div></div>
       <label class="navbtn" aria-label="选其他日期">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         <input type="date" id="otherDate">
@@ -254,35 +257,35 @@
 
     <div class="sec-h"><span id="formDate">—</span><span id="formState"></span></div>
     <div class="group">
-      <div class="cell"><span class="lbl">上班</span><input type="time" class="pill num" id="fStart"></div>
-      <div class="cell"><span class="lbl">下班</span><input type="time" class="pill num" id="fEnd"></div>
-      <div class="cell"><span class="lbl">时薪</span>
+      <div class="cell"><span class="lbl" data-i18n="start">上班</span><input type="time" class="pill num" id="fStart"></div>
+      <div class="cell"><span class="lbl" data-i18n="end">下班</span><input type="time" class="pill num" id="fEnd"></div>
+      <div class="cell"><span class="lbl" data-i18n="rate">时薪</span>
         <span class="rate">RM <input type="number" inputmode="decimal" step="0.01" min="0" class="pill num" id="fRate" placeholder="0.00"></span></div>
-      <div class="cell tap" id="openBrk"><span class="lbl">休息</span>
+      <div class="cell tap" id="openBrk"><span class="lbl" data-i18n="breaks">休息</span>
         <span class="val"><span id="brkSum">无</span><svg class="chev" viewBox="0 0 8 13"><path d="M1 1l5.5 5.5L1 12" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span></div>
     </div>
     <div class="foot" id="foot"></div>
 
     <div class="summary">
-      <div><div class="k">预计收入</div><div class="money num" id="sumMoney">RM 0.00</div></div>
-      <div style="text-align:right"><div class="k">计薪时长</div><div class="hrs num" id="sumHours">0 小时</div></div>
+      <div><div class="k" data-i18n="est">预计收入</div><div class="money num" id="sumMoney">RM 0.00</div></div>
+      <div style="text-align:right"><div class="k" data-i18n="paid_time">计薪时长</div><div class="hrs num" id="sumHours">0 小时</div></div>
     </div>
 
     <div class="group" style="margin-top:14px">
-      <div class="cell tap blue" id="copyNext">复制到明天</div>
-      <div class="cell tap blue" id="copyMany">复制到多天…</div>
-      <div class="cell tap red" id="del">删除这天的班</div>
+      <div class="cell tap blue" id="copyNext" data-i18n="copy_next">复制到明天</div>
+      <div class="cell tap blue" id="copyMany" data-i18n="copy_many">复制到多天…</div>
+      <div class="cell tap red" id="del" data-i18n="del_day">删除这天的班</div>
     </div>
     <div class="spacer"></div>
   </section>
 
   <nav class="tabbar">
     <button class="tab on" data-v="money">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 2.9 5.8 1.5 5.8 4.3 0 1.3-1.3 2.1-3 2.1-1.3 0-2.4-.6-2.9-1.5M12 6.2v1.6M12 16.3v1.5"/></svg>身价</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 2.9 5.8 1.5 5.8 4.3 0 1.3-1.3 2.1-3 2.1-1.3 0-2.4-.6-2.9-1.5M12 6.2v1.6M12 16.3v1.5"/></svg><span data-i18n="nav_money">身价</span></button>
     <button class="tab" data-v="today">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>详情</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span data-i18n="nav_detail">详情</span></button>
     <button class="tab" data-v="plan">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>排班</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="nav_plan">排班</span></button>
   </nav>
 </div>
 
@@ -290,29 +293,29 @@
 <div class="mask" id="mask"></div>
 <div class="sheet" id="brkSheet">
   <div class="grab"></div>
-  <div class="sheet-h"><span style="width:40px"></span><b>休息时间</b><button data-close>完成</button></div>
+  <div class="sheet-h"><span style="width:40px"></span><b data-i18n="brk_title">休息时间</b><button data-close data-i18n="done">完成</button></div>
   <div class="scroll">
     <div class="group" id="brkList" style="margin-top:8px"></div>
-    <div class="group" style="margin-top:14px"><div class="cell tap blue" id="addBrk">添加休息</div></div>
+    <div class="group" style="margin-top:14px"><div class="cell tap blue" id="addBrk" data-i18n="add_brk">添加休息</div></div>
     <div class="group" style="margin-top:24px">
-      <div class="cell"><span>休息也算钱</span><label class="switch"><input type="checkbox" id="breakPaid"><s></s></label></div>
+      <div class="cell"><span data-i18n="brk_paid">休息也算钱</span><label class="switch"><input type="checkbox" id="breakPaid"><s></s></label></div>
     </div>
-    <div class="foot">关闭时，休息期间收入暂停。这个设置对所有日子生效。</div>
+    <div class="foot" data-i18n="brk_note">关闭时，休息期间收入暂停。这个设置对所有日子生效。</div>
   </div>
 </div>
 
 <!-- 复制到多天 -->
 <div class="sheet" id="copySheet">
   <div class="grab"></div>
-  <div class="sheet-h"><button data-close style="font-weight:400">取消</button><b>复制到多天</b><span style="width:40px"></span></div>
+  <div class="sheet-h"><button data-close style="font-weight:400" data-i18n="cancel">取消</button><b data-i18n="copy_title">复制到多天</b><span style="width:40px"></span></div>
   <div class="scroll">
     <div class="group" style="margin-top:8px">
-      <div class="cell"><span>从</span><input type="date" class="pill" id="cFrom"></div>
-      <div class="cell"><span>到</span><input type="date" class="pill" id="cTo"></div>
+      <div class="cell"><span data-i18n="from">从</span><input type="date" class="pill" id="cFrom"></div>
+      <div class="cell"><span data-i18n="to">到</span><input type="date" class="pill" id="cTo"></div>
     </div>
-    <div class="sec-h">只复制到</div>
+    <div class="sec-h" data-i18n="only_on">只复制到</div>
     <div class="seg" id="cWeek"></div>
-    <button class="bigbtn" id="cOk">复制</button>
+    <button class="bigbtn" id="cOk" data-i18n="copy">复制</button>
   </div>
 </div>
 
@@ -321,8 +324,54 @@
 <script>
 /* ---------- 数据 ---------- */
 const KEY='shenjia_v1';
-const WEEK=['日','一','二','三','四','五','六'];
+const I18N={
+  zh:{nav_money:'身价',nav_detail:'详情',nav_plan:'排班',h_detail:'详情',h_plan:'排班',go_plan:'去排班',
+    per_sec:'每秒',per_ms:'每毫秒',worked:'已工作',to_end:'距离下班',to_start:'距离上班',week:'本周',month:'本月',all:'累计',
+    start:'上班',end:'下班',rate:'时薪',breaks:'休息',none:'无',est:'预计收入',paid_time:'计薪时长',
+    copy_next:'复制到明天',copy_many:'复制到多天…',del_day:'删除这天的班',brk_title:'休息时间',done:'完成',add_brk:'添加休息',
+    brk_paid:'休息也算钱',brk_note:'关闭时，休息期间收入暂停。这个设置对所有日子生效。',cancel:'取消',copy_title:'复制到多天',
+    from:'从',to:'到',only_on:'只复制到',copy:'复制',to_sep:'至',today:'今天',
+    e_time:'填上班和下班时间',e_order:'下班时间要晚于上班时间',e_rate:'填时薪',e_brk:'休息时间没填完整',e_brk_order:'休息结束要晚于开始',e_brk_in:'休息时间要在上班时间之内',
+    saved:'已保存',unsched:'未排班',f_auto:'改动会自动保存',f_fill:'填好时间和时薪就会自动保存',
+    t_copied_to:d=>`已复制到 ${fmtMD(d,true)}`,t_range:'日期范围不对',t_copied_n:n=>`已复制 ${n} 天`,c_del:'删除这天的班？',t_deleted:'已删除',
+    brk_n:(n,dur)=>`${n} 段 · ${dur}`,hours:(h,r)=>r?`${h} 小时 ${r} 分`:`${h} 小时`,
+    m_off:'今天没班',m_before:'今天可以赚',m_work:'今天已赚',m_rest:'休息中',m_after:'今天赚了',
+    s_before:x=>`${x} 后开工`,s_work:x=>`还有 ${x} 下班`,s_rest:x=>`还剩 ${x}`,s_after:'今天辛苦了',s_next:x=>`下一班 ${x}`,s_none:'还没有排班',
+    st_before:'还没上班',st_after:'已下班',st_rest:'休息中',st_work:'上班中',day_off:'今天休息',recharge:'充个电，下一班再冲',
+    target:'目标',done_ok:'已完成 ✓',title:'身价'},
+  en:{nav_money:'Worth',nav_detail:'Details',nav_plan:'Shifts',h_detail:'Details',h_plan:'Shifts',go_plan:'Add shift',
+    per_sec:'Per second',per_ms:'Per ms',worked:'Worked',to_end:'Until off',to_start:'Until start',week:'This week',month:'This month',all:'All time',
+    start:'Start',end:'End',rate:'Hourly rate',breaks:'Breaks',none:'None',est:'Expected',paid_time:'Paid time',
+    copy_next:'Copy to tomorrow',copy_many:'Copy to multiple days…',del_day:'Delete this shift',brk_title:'Breaks',done:'Done',add_brk:'Add break',
+    brk_paid:'Paid breaks',brk_note:'When off, earnings pause during breaks. Applies to all days.',cancel:'Cancel',copy_title:'Copy to days',
+    from:'From',to:'To',only_on:'Only on',copy:'Copy',to_sep:'to',today:'Today',
+    e_time:'Enter start and end time',e_order:'End must be after start',e_rate:'Enter hourly rate',e_brk:'Break time incomplete',e_brk_order:'Break end must be after its start',e_brk_in:'Breaks must be within the shift',
+    saved:'Saved',unsched:'No shift',f_auto:'Changes save automatically',f_fill:'Saves automatically once time and rate are set',
+    t_copied_to:d=>`Copied to ${fmtMD(d,true)}`,t_range:'Invalid date range',t_copied_n:n=>`Copied to ${n} day${n===1?'':'s'}`,c_del:'Delete this shift?',t_deleted:'Deleted',
+    brk_n:(n,dur)=>`${n} breaks · ${dur}`,hours:(h,r)=>r?`${h}h ${r}m`:`${h}h`,
+    m_off:'No shift today',m_before:'You can earn today',m_work:'Earned today',m_rest:'On break',m_after:'Earned today',
+    s_before:x=>`Starts in ${x}`,s_work:x=>`${x} until off`,s_rest:x=>`${x} left`,s_after:'Great work today',s_next:x=>`Next: ${x}`,s_none:'No shifts yet',
+    st_before:'Not started',st_after:'Off work',st_rest:'On break',st_work:'Working',day_off:'Day off',recharge:'Recharge — next shift soon',
+    target:'Target',done_ok:'Done ✓',title:'Worth'}
+};
+const WEEKS={zh:['日','一','二','三','四','五','六'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_L=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let LANG='zh', WEEK=WEEKS.zh;
+function tr(k,...a){ const v=(I18N[LANG]||I18N.zh)[k]; return typeof v==='function'?v(...a):(v??k); }
+/* 日期：12月3日 周四 / Thu, Dec 3 */
+function fmtMD(d,short){ return LANG==='zh' ? `${d.getMonth()+1}月${d.getDate()}日`+(short?'':` 周${WEEK[d.getDay()]}`) : (short?'':`${WEEK[d.getDay()]}, `)+`${MONTHS[d.getMonth()]} ${d.getDate()}`; }
+function fmtNext(k,start){ const d=parseYmd(k); return LANG==='zh'?`${d.getMonth()+1}/${d.getDate()} ${start}`:`${MONTHS[d.getMonth()]} ${d.getDate()}, ${start}`; }
+function applyLang(){
+  WEEK=WEEKS[LANG];
+  document.documentElement.lang=LANG==='zh'?'zh':'en';
+  document.title=tr('title');
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));
+  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+  const cw=document.querySelectorAll('#cWeek button'); cw.forEach(b=>b.textContent=WEEK[+b.dataset.w]);
+}
 let db=load();
+LANG=db.settings.lang||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en');
 function load(){
   try{const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.shifts) return d;}catch(e){}
   return {shifts:{},settings:{breakPaid:false,lastRate:''}};
@@ -342,7 +391,7 @@ const parseYmd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d
 const mins=t=>{if(!t)return null;const[h,m]=t.split(':').map(Number);return h*60+m;};
 const hm=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
 const money=n=>'RM '+n.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
-const fmtH=m=>{const h=Math.floor(m/60),r=m%60;return r?`${h} 小时 ${r} 分`:`${h} 小时`;};
+const fmtH=m=>tr('hours',Math.floor(m/60),m%60);
 const clone=o=>JSON.parse(JSON.stringify(o));
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1500);}
 
@@ -361,14 +410,14 @@ function paidMinutes(s,breakPaid){
 }
 function validate(s){
   const a=mins(s.start),b=mins(s.end);
-  if(a==null||b==null) return '填上班和下班时间';
-  if(b<=a) return '下班时间要晚于上班时间';
-  if(!(parseFloat(s.rate)>0)) return '填时薪';
+  if(a==null||b==null) return tr('e_time');
+  if(b<=a) return tr('e_order');
+  if(!(parseFloat(s.rate)>0)) return tr('e_rate');
   for(const x of s.breaks){
     const p=mins(x.start),q=mins(x.end);
-    if(p==null||q==null) return '休息时间没填完整';
-    if(q<=p) return '休息结束要晚于开始';
-    if(p<a||q>b) return '休息时间要在上班时间之内';
+    if(p==null||q==null) return tr('e_brk');
+    if(q<=p) return tr('e_brk_order');
+    if(p<a||q>b) return tr('e_brk_in');
   }
   return '';
 }
@@ -397,7 +446,7 @@ function renderStrip(){
   const idx=[...strip.children].findIndex(c=>c.classList.contains('sel'));
   const weekStart=strip.children[idx-idx%7];
   if(weekStart) strip.scrollLeft=weekStart.offsetLeft-strip.offsetLeft;
-  $('#monthLbl').textContent=`${sel.getFullYear()}年${sel.getMonth()+1}月`;
+  $('#monthLbl').textContent=LANG==='zh'?`${sel.getFullYear()}年${sel.getMonth()+1}月`:`${MONTHS_L[sel.getMonth()]} ${sel.getFullYear()}`;
 }
 
 function selectDay(k){
@@ -405,7 +454,7 @@ function selectDay(k){
   const s=db.shifts[k];
   draft=s?clone(s):{start:'',end:'',rate:db.settings.lastRate||'',breaks:[]};
   const d=parseYmd(k);
-  $('#formDate').textContent=`${d.getMonth()+1}月${d.getDate()}日 周${WEEK[d.getDay()]}`;
+  $('#formDate').textContent=fmtMD(d);
   $('#fStart').value=draft.start; $('#fEnd').value=draft.end; $('#fRate').value=draft.rate;
   renderState(); renderStrip();
 }
@@ -424,16 +473,16 @@ function renderState(){
   const saved=!!db.shifts[selected];
   const e=validate(draft);
   const anyInput=draft.start||draft.end;
-  $('#formState').textContent=saved&&!e?'已保存':'未排班';
+  $('#formState').textContent=saved&&!e?tr('saved'):tr('unsched');
   $('#formState').style.color=saved&&!e?'var(--green)':'';
   const f=$('#foot');
   if(e&&anyInput){f.textContent=e;f.className='foot err';}
-  else{f.textContent=saved?'改动会自动保存':'填好时间和时薪就会自动保存';f.className='foot';}
+  else{f.textContent=saved?tr('f_auto'):tr('f_fill');f.className='foot';}
   const m=paidMinutes(draft,db.settings.breakPaid), r=parseFloat(draft.rate)||0;
   $('#sumMoney').textContent=money(m/60*r);
   $('#sumHours').textContent=fmtH(m);
   const bm=draft.breaks.reduce((t,x)=>{const p=mins(x.start),q=mins(x.end);return t+(q>p?q-p:0)},0);
-  $('#brkSum').textContent=draft.breaks.length?(draft.breaks.length===1?`${draft.breaks[0].start}–${draft.breaks[0].end}`:`${draft.breaks.length} 段 · ${fmtH(bm)}`):'无';
+  $('#brkSum').textContent=draft.breaks.length?(draft.breaks.length===1?`${draft.breaks[0].start}–${draft.breaks[0].end}`:tr('brk_n',draft.breaks.length,fmtH(bm))):tr('none');
   $('#del').style.opacity=saved?1:.35;
 }
 
@@ -454,7 +503,7 @@ function renderBreaks(){
   box.style.display=draft.breaks.length?'block':'none';
   draft.breaks.forEach((x,i)=>{
     const r=document.createElement('div'); r.className='cell';
-    r.innerHTML=`<button class="minus" aria-label="删除"></button><span class="brk"><input type="time" class="pill num" value="${x.start}"><em>至</em><input type="time" class="pill num" value="${x.end}"></span>`;
+    r.innerHTML=`<button class="minus" aria-label="删除"></button><span class="brk"><input type="time" class="pill num" value="${x.start}"><em>${tr('to_sep')}</em><input type="time" class="pill num" value="${x.end}"></span>`;
     const [i1,i2]=r.querySelectorAll('input');
     i1.oninput=e=>{x.start=e.target.value;onChange()};
     i2.oninput=e=>{x.end=e.target.value;onChange()};
@@ -478,7 +527,7 @@ $('#copyNext').onclick=()=>{
   if(!needValid()) return;
   const d=parseYmd(selected); d.setDate(d.getDate()+1); const k=ymd(d);
   db.shifts[k]=clone(draft); persist();
-  toast(`已复制到 ${d.getMonth()+1}月${d.getDate()}日`); selectDay(k);
+  toast(tr('t_copied_to',d)); selectDay(k);
 };
 const cw=new Set([0,1,2,3,4,5,6]);
 $('#cWeek').innerHTML=[1,2,3,4,5,6,0].map(i=>`<button class="on" data-w="${i}">${WEEK[i]}</button>`).join('');
@@ -491,15 +540,15 @@ $('#copyMany').onclick=()=>{
 };
 $('#cOk').onclick=()=>{
   const a=$('#cFrom').value,b=$('#cTo').value;
-  if(!a||!b||b<a){toast('日期范围不对');return;}
+  if(!a||!b||b<a){toast(tr('t_range'));return;}
   let n=0;
   for(let d=parseYmd(a); ymd(d)<=b; d.setDate(d.getDate()+1)){ if(cw.has(d.getDay())){db.shifts[ymd(d)]=clone(draft);n++;} }
-  persist(); closeSheets(); toast(`已复制 ${n} 天`); renderStrip();
+  persist(); closeSheets(); toast(tr('t_copied_n',n)); renderStrip();
 };
 $('#del').onclick=()=>{
   if(!db.shifts[selected]) return;
-  if(!confirm('删除这天的班？')) return;
-  delete db.shifts[selected]; persist(); toast('已删除'); selectDay(selected);
+  if(!confirm(tr('c_del'))) return;
+  delete db.shifts[selected]; persist(); toast(tr('t_deleted')); selectDay(selected);
 };
 
 /* ---------- 切换页面 ---------- */
@@ -510,6 +559,12 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   if(t.dataset.v==='plan') renderStrip(); else if(t.dataset.v==='money'){ flip.key=''; } else lastStatic='';
 });
 
+/* 语言切换 */
+document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>{
+  LANG=b.dataset.lang; db.settings.lang=LANG; persist(); applyLang();
+  selectDay(selected); lastStatic='';
+});
+applyLang();
 selectDay(selected);
 syncWidget();
 
@@ -653,38 +708,38 @@ function renderMoney(ts){
   const nInt=Math.max(1,String(Math.floor(S.total||S.value||0)).length);
   buildFlip(nInt);
   drawFlip(S.value,false);
-  const K=$('#mK'), T={off:'今天没班',before:'今天可以赚',work:'今天已赚',rest:'休息中',after:'今天赚了'};
+  const K=$('#mK'), T={off:tr('m_off'),before:tr('m_before'),work:tr('m_work'),rest:tr('m_rest'),after:tr('m_after')};
   K.className='money-k'+(S.mode==='work'?' live':S.mode==='rest'?' rest':'');
   $('#mKTxt').textContent=T[S.mode];
-  $('#mSub').textContent = S.mode==='before'?`${clock(S.a-S.t)} 后开工`
-    : S.mode==='work'?`还有 ${clock(S.b-S.t)} 下班`
-    : S.mode==='rest'?`还剩 ${clock(S.inBreak[1]-S.t)}`
-    : S.mode==='after'?'今天辛苦了'
-    : S.next?`下一班 ${parseYmd(S.next).getMonth()+1}/${parseYmd(S.next).getDate()} ${db.shifts[S.next].start}`:'还没有排班';
+  $('#mSub').textContent = S.mode==='before'?tr('s_before',clock(S.a-S.t))
+    : S.mode==='work'?tr('s_work',clock(S.b-S.t))
+    : S.mode==='rest'?tr('s_rest',clock(S.inBreak[1]-S.t))
+    : S.mode==='after'?tr('s_after')
+    : S.next?tr('s_next',fmtNext(S.next,db.shifts[S.next].start)):tr('s_none');
 }
 
 /* ---------- 详情页 ---------- */
 let lastStatic='';
 function renderToday(){
   const S=getState(), {d,k,t,s,E}=S;
-  $('#tDate').textContent=`${d.getMonth()+1}月${d.getDate()}日 周${WEEK[d.getDay()]}`;
+  $('#tDate').textContent=fmtMD(d);
   $('#tWeek').textContent=short(E.week); $('#tMonth').textContent=short(E.month); $('#tAll').textContent=short(E.all);
   $('#tAmt').innerHTML='<span>RM</span>'+S.value.toLocaleString('en-MY',{minimumFractionDigits:4,maximumFractionDigits:4});
   const st=$('#tStatus'), stt=$('#tStatusTxt'), sts=$('#tStatusSub');
   if(!s){
-    st.className='status'; stt.textContent='今天没班';
-    sts.textContent=S.next?` · 下一班 ${parseYmd(S.next).getMonth()+1}/${parseYmd(S.next).getDate()} ${db.shifts[S.next].start}`:'';
-    $('#tHeroK').textContent='今天休息';
+    st.className='status'; stt.textContent=tr('m_off');
+    sts.textContent=S.next?' · '+tr('s_next',fmtNext(S.next,db.shifts[S.next].start)):'';
+    $('#tHeroK').textContent=tr('day_off');
     $('#tWorkBox').style.display='none'; $('#tGrid').style.visibility='hidden';
-    $('#tEmpty').style.display='flex'; $('#tEmptyTxt').textContent=S.next?'充个电，下一班再冲':'还没有排班';
+    $('#tEmpty').style.display='flex'; $('#tEmptyTxt').textContent=S.next?tr('recharge'):tr('s_none');
     $('#tGoPlan').style.display=S.next?'none':''; return;
   }
   $('#tWorkBox').style.display=''; $('#tGrid').style.visibility=''; $('#tEmpty').style.display='none';
   const {a,b,rate,total,brs,inBreak,mode}=S;
-  const M={before:['status','还没上班',' · '+clock(a-t)+' 后开工','今天可以赚'],after:['status','已下班',' · 今天辛苦了','今天赚了'],
-    rest:['status rest','休息中',' · 还剩 '+(inBreak?clock(inBreak[1]-t):''),'今天已赚'],work:['status work','上班中','','今天已赚']}[mode];
+  const M={before:['status',tr('st_before'),' · '+tr('s_before',clock(a-t)),tr('m_before')],after:['status',tr('st_after'),' · '+tr('s_after'),tr('m_after')],
+    rest:['status rest',tr('st_rest'),' · '+tr('s_rest',inBreak?clock(inBreak[1]-t):''),tr('m_work')],work:['status work',tr('st_work'),'',tr('m_work')]}[mode];
   st.className=M[0]; stt.textContent=M[1]; sts.textContent=M[2]; $('#tHeroK').textContent=M[3];
-  $('#tTarget').innerHTML = t<a ? `${s.start}–${s.end} · 时薪 <b>${rm(rate)}</b>` : `目标 <b>${rm(total)}</b>`;
+  $('#tTarget').innerHTML = t<a ? `${s.start}–${s.end} · ${tr('rate')} <b>${rm(rate)}</b>` : `${tr('target')} <b>${rm(total)}</b>`;
   const sig=k+JSON.stringify(s)+db.settings.breakPaid;
   if(sig!==lastStatic){
     lastStatic=sig;
@@ -697,9 +752,9 @@ function renderToday(){
   $('#tPerSec').innerHTML=tiny(S.perSec);
   $('#tPerMs').innerHTML=tiny(S.perSec/1000);
   $('#tWorked').innerHTML=clockMs(paidSecUntil(s,t));
-  if(t<a){ $('#tLeftK').textContent='距离上班'; $('#tLeft').innerHTML=clockMs(a-t); }
-  else if(t<b){ $('#tLeftK').textContent='距离下班'; $('#tLeft').innerHTML=clockMs(b-t); }
-  else { $('#tLeftK').textContent='距离下班'; $('#tLeft').textContent='已完成 ✓'; }
+  if(t<a){ $('#tLeftK').textContent=tr('to_start'); $('#tLeft').innerHTML=clockMs(a-t); }
+  else if(t<b){ $('#tLeftK').textContent=tr('to_end'); $('#tLeft').innerHTML=clockMs(b-t); }
+  else { $('#tLeftK').textContent=tr('to_end'); $('#tLeft').textContent=tr('done_ok'); }
 }
 $('#tGoPlan').onclick=()=>document.querySelector('.tab[data-v=plan]').click();
 

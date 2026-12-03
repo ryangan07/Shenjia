@@ -1,4 +1,10 @@
-# 身价
+# 身价 · Worth
+
+A tiny app that shows, in real time, how much you have earned during your shift. Supports English and Chinese (auto-detected, switchable in Details).
+
+**Download APK:** <https://github.com/ryangan07/shenjia/releases/latest/download/Shenjia.apk>
+
+---
 
 上班时实时看到自己赚了多少的小工具。按排班和时薪，用翻页卡片实时显示今天已赚的金额。
 

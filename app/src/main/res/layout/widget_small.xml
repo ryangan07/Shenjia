@@ -14,7 +14,7 @@
         android:gravity="center_vertical">
         <ImageView android:id="@+id/dot" android:layout_width="7dp" android:layout_height="7dp" android:src="@drawable/dot_green"/>
         <TextView android:id="@+id/status" style="@style/WSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginStart="6dp" android:textSize="12sp" android:textStyle="bold" android:text="上班中"/>
+            android:layout_marginStart="6dp" android:textSize="12sp" android:textStyle="bold" android:text="@string/w_prev_status"/>
     </LinearLayout>
 
     <FrameLayout
@@ -51,5 +51,5 @@
         android:progressDrawable="@drawable/widget_progress"/>
 
     <TextView android:id="@+id/sub" style="@style/WSub" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="6dp" android:text="打开 App 排班"/>
+        android:layout_marginTop="6dp" android:text="@string/w_prev_sub"/>
 </LinearLayout>

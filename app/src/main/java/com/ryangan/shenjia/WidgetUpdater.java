@@ -40,12 +40,15 @@ public class WidgetUpdater {
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
 
         // 状态
-        String[] names = {"今天没班", "还没上班", "上班中", "休息中", "已下班"};
+        final boolean zh = s.zh;
+        String[] names = zh ? new String[]{"今天没班", "还没上班", "上班中", "休息中", "已下班"}
+                            : new String[]{"No shift today", "Not started", "Working", "On break", "Off work"};
         int dot = s.mode == EarnState.WORK ? R.drawable.dot_green : s.mode == EarnState.REST ? R.drawable.dot_orange : R.drawable.dot_gray;
         v.setImageViewResource(R.id.dot, dot);
         String label = names[s.mode];
         if (big) {
-            String k = s.mode == EarnState.BEFORE ? "今天可以赚" : s.mode == EarnState.OFF ? "好好休息" : s.mode == EarnState.AFTER ? "今天赚了" : "今天已赚";
+            String k = zh ? (s.mode == EarnState.BEFORE ? "今天可以赚" : s.mode == EarnState.OFF ? "好好休息" : s.mode == EarnState.AFTER ? "今天赚了" : "今天已赚")
+                          : (s.mode == EarnState.BEFORE ? "Can earn today" : s.mode == EarnState.OFF ? "Rest up" : "Earned today");
             label = label + " · " + k;
         }
         v.setTextViewText(R.id.status, label);
@@ -76,13 +79,16 @@ public class WidgetUpdater {
 
         String sub;
         switch (s.mode) {
-            case EarnState.WORK: sub = "还有 " + EarnState.hm(s.b - s.t) + " 下班"; break;
-            case EarnState.REST: sub = "休息还剩 " + EarnState.hm(s.restLeft); break;
-            case EarnState.BEFORE: sub = s.start + " 开工 · 还有 " + EarnState.hm(s.a - s.t); break;
-            case EarnState.AFTER: sub = "今天辛苦了"; break;
+            case EarnState.WORK: sub = zh ? "还有 " + EarnState.hm(s.b - s.t) + " 下班" : EarnState.hm(s.b - s.t) + " until off"; break;
+            case EarnState.REST: sub = zh ? "休息还剩 " + EarnState.hm(s.restLeft) : "Break: " + EarnState.hm(s.restLeft) + " left"; break;
+            case EarnState.BEFORE: sub = zh ? s.start + " 开工 · 还有 " + EarnState.hm(s.a - s.t) : "Starts " + s.start + " · in " + EarnState.hm(s.a - s.t); break;
+            case EarnState.AFTER: sub = zh ? "今天辛苦了" : "Great work today"; break;
             default:
-                sub = s.nextKey != null ? "下一班 " + Integer.parseInt(s.nextKey.substring(5, 7)) + "/" + Integer.parseInt(s.nextKey.substring(8, 10)) + " " + s.nextStart
-                        : "打开 App 排班";
+                if (s.nextKey != null) {
+                    int mo = Integer.parseInt(s.nextKey.substring(5, 7)), da = Integer.parseInt(s.nextKey.substring(8, 10));
+                    String[] M = {"Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"};
+                    sub = zh ? "下一班 " + mo + "/" + da + " " + s.nextStart : "Next: " + M[mo - 1] + " " + da + ", " + s.nextStart;
+                } else sub = zh ? "打开 App 排班" : "Open the app to add shifts";
         }
 
         if (!big) {
@@ -90,13 +96,15 @@ public class WidgetUpdater {
         } else {
             boolean has = s.mode != EarnState.OFF;
             v.setTextViewText(R.id.pct, has && s.total > 0 ? String.format(Locale.US, "%.1f%%", s.earned / s.total * 100) : "");
-            v.setTextViewText(R.id.target, has ? "目标 " + rm(s.total) : "");
-            v.setTextViewText(R.id.persec, has ? String.format(Locale.US, "每秒 RM %.4f", s.perSec) : "");
+            v.setTextViewText(R.id.target, has ? (zh ? "目标 " : "Target ") + rm(s.total) : "");
+            v.setTextViewText(R.id.persec, has ? String.format(Locale.US, zh ? "每秒 RM %.4f" : "RM %.4f / sec", s.perSec) : "");
             v.setTextViewText(R.id.tstart, has ? s.start : "");
             v.setTextViewText(R.id.tend, has ? s.end : "");
             String row;
-            if (s.mode == EarnState.WORK) row = "已工作 " + EarnState.hm(s.paidSec) + " · 离下班 " + EarnState.hm(s.b - s.t);
-            else if (s.mode == EarnState.REST) row = "已工作 " + EarnState.hm(s.paidSec) + " · 休息还剩 " + EarnState.hm(s.restLeft);
+            if (s.mode == EarnState.WORK) row = zh ? "已工作 " + EarnState.hm(s.paidSec) + " · 离下班 " + EarnState.hm(s.b - s.t)
+                                                   : "Worked " + EarnState.hm(s.paidSec) + " · " + EarnState.hm(s.b - s.t) + " to go";
+            else if (s.mode == EarnState.REST) row = zh ? "已工作 " + EarnState.hm(s.paidSec) + " · 休息还剩 " + EarnState.hm(s.restLeft)
+                                                   : "Worked " + EarnState.hm(s.paidSec) + " · break " + EarnState.hm(s.restLeft) + " left";
             else row = sub;
             v.setTextViewText(R.id.row, row);
         }

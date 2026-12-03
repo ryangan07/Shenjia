@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="w_small_desc">今天已赚（小）</string>
-    <string name="w_medium_desc">今天已赚 + 进度（中）</string>
+    <string name="app_name">Worth</string>
+    <string name="w_small_label">Worth · Small</string>
+    <string name="w_medium_label">Worth · Medium</string>
+    <string name="w_small_desc">Earned today (small)</string>
+    <string name="w_medium_desc">Earned today + progress (medium)</string>
+    <string name="w_prev_status">Working</string>
+    <string name="w_prev_status_m">Working · Earned today</string>
+    <string name="w_prev_sub">Open the app to add shifts</string>
 </resources>

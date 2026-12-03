@@ -29,6 +29,7 @@ public class EarnState {
     public String nextKey;    // 下一个有班的日期
     public String nextStart;
     public long nextDelayMs = 60_000;
+    public boolean zh = true;   // 显示语言
 
     static final String PREFS = "shenjia";
 
@@ -48,6 +49,8 @@ public class EarnState {
         if (shifts == null) shifts = new JSONObject();
         JSONObject settings = db.optJSONObject("settings");
         boolean breakPaid = settings != null && settings.optBoolean("breakPaid", false);
+        String lang = settings != null ? settings.optString("lang", "") : "";
+        st.zh = lang.isEmpty() ? java.util.Locale.getDefault().getLanguage().equals("zh") : lang.equals("zh");
 
         Calendar now = Calendar.getInstance();
         String key = String.format(Locale.US, "%04d-%02d-%02d",

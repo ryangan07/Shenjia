@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">身价</string>
+    <string name="w_small_label">身价 · 小</string>
+    <string name="w_medium_label">身价 · 中</string>
+    <string name="w_small_desc">今天已赚（小）</string>
+    <string name="w_medium_desc">今天已赚 + 进度（中）</string>
+    <string name="w_prev_status">上班中</string>
+    <string name="w_prev_status_m">上班中 · 今天已赚</string>
+    <string name="w_prev_sub">打开 App 排班</string>
+</resources>
